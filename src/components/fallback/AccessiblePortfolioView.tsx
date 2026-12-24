@@ -10,8 +10,11 @@ import {
   Home,
   Brain,
   CheckCircle2,
+  Check,
+  Code2,
   Sun,
   Moon,
+  Layers,
 } from 'lucide-react';
 import { profileData } from '../../data/profile';
 import { projectsData } from '../../data/projects';
@@ -19,6 +22,7 @@ import { worldsData } from '../../data/worlds';
 import { useUniverseStore } from '../../store/useUniverseStore';
 import { CosmicSpotlight, Portfolio2DTheme } from '../ui/aceternity/CosmicSpotlight';
 import { StarsBackground } from '../ui/aceternity/StarsBackground';
+import { CelestialIcon } from '../ui/icons/CelestialIcons';
 import { PORTFOLIO_2D_THEMES } from './portfolio2dTheme';
 
 const STORAGE_KEY_2D_THEME = 'portfolio-2d-theme';
@@ -55,21 +59,21 @@ export const AccessiblePortfolioView: React.FC = () => {
   return (
     <div
       data-2d-theme={theme}
-      className={`relative min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${t.shell}`}
+      className={`relative min-h-screen w-full overflow-x-hidden transition-colors duration-300 font-body ${t.shell}`}
     >
-      {/* Aceternity UI Cosmic Background (Spotlight + Beams + Twinkling Stars & Shooting Stars) */}
+      {/* Background Effects */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <CosmicSpotlight theme={theme} />
         <StarsBackground theme={theme} />
       </div>
 
-      {/* Top Navigation Banner */}
+      {/* Top Navigation */}
       <div className="fixed top-4 right-6 z-50 flex flex-wrap items-center justify-end gap-2.5">
         <button
           onClick={toggleTheme}
           aria-label={isLight ? 'Switch 2D portfolio to dark mode' : 'Switch 2D portfolio to light mode'}
           title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border text-xs font-mono uppercase tracking-wider shadow-xl transition-all cursor-pointer ${t.themeBtn}`}
+          className={`flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border text-xs font-mono shadow-xl transition-all cursor-pointer ${t.themeBtn}`}
         >
           {isLight ? (
             <>
@@ -86,7 +90,7 @@ export const AccessiblePortfolioView: React.FC = () => {
 
         <button
           onClick={returnToLanding}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border text-xs font-mono uppercase tracking-wider shadow-xl transition-all cursor-pointer ${t.navBtn}`}
+          className={`flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border text-xs font-mono shadow-xl transition-all cursor-pointer ${t.navBtn}`}
         >
           <Home className={`w-4 h-4 ${t.accentAmber}`} />
           <span>Home</span>
@@ -97,21 +101,21 @@ export const AccessiblePortfolioView: React.FC = () => {
             setFallback2D(false);
             enterUniverse();
           }}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border text-xs font-mono uppercase tracking-wider shadow-xl transition-all cursor-pointer ${t.nav3dBtn}`}
+          className={`flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border text-xs font-mono shadow-xl transition-all cursor-pointer ${t.nav3dBtn}`}
         >
           <Eye className="w-4 h-4" />
-          <span>Switch to 3D Portfolio</span>
+          <span>Open 3D View</span>
         </button>
       </div>
 
-      {/* Main Content Container */}
+      {/* Main Content */}
       <div className="relative z-10 px-6 sm:px-12 py-24 max-w-5xl mx-auto">
-        {/* Hero Header */}
+        {/* Hero */}
         <section
           className={`mb-16 border-b pb-12 flex flex-col sm:flex-row items-center sm:items-start gap-8 ${t.heroDivider}`}
         >
           <div className="relative group shrink-0">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-300 opacity-40 blur-sm group-hover:opacity-75 transition duration-300" />
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-300 opacity-35 blur-sm group-hover:opacity-60 transition duration-300" />
             <img
               src={profileData.avatarPath || '/assets/user-photos/profile/profile-main.webp'}
               alt={profileData.name}
@@ -120,32 +124,32 @@ export const AccessiblePortfolioView: React.FC = () => {
           </div>
 
           <div className="text-center sm:text-left flex-1">
-            <span className={`text-xs font-mono uppercase tracking-widest block mb-2 ${t.eyebrow}`}>
-              2D Accessible Portfolio
+            <span className={`text-xs font-mono block mb-2 ${t.eyebrow}`}>
+              2D Portfolio View
             </span>
-            <h1 className={`text-4xl sm:text-6xl font-display font-bold mb-2 ${t.heading}`}>
+            <h1 className={`text-4xl sm:text-6xl font-display font-semibold tracking-tight mb-2 ${t.heading}`}>
               {profileData.name}
             </h1>
-            <p className={`text-base sm:text-lg font-mono mb-4 ${t.subHeading}`}>
-              {profileData.titles.join(' | ')}
+            <p className={`text-sm sm:text-base font-mono mb-4 ${t.subHeading}`}>
+              {profileData.titles.join(' · ')}
             </p>
-            <p className={`text-sm max-w-2xl leading-relaxed mb-6 ${t.body}`}>
+            <p className={`text-[15px] max-w-2xl leading-relaxed mb-6 ${t.body}`}>
               {profileData.summary}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3.5">
               <a
                 href={profileData.resumePath}
                 download="Rudra_Tiwari_Resume.pdf"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amber-500 text-slate-950 font-semibold text-xs uppercase tracking-wider hover:bg-amber-400 transition-all shadow-md"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 transition-colors shadow-md"
               >
                 <Download className="w-4 h-4" />
-                <span>Download Resume (PDF)</span>
+                <span>Download Resume</span>
               </a>
 
               <a
                 href={`mailto:${profileData.email}`}
-                className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full glass-pill text-xs font-mono transition-all ${t.emailPill}`}
+                className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full glass-pill text-[13px] font-mono transition-all ${t.emailPill}`}
               >
                 <Mail className={`w-4 h-4 ${t.accentAmber}`} />
                 <span>{profileData.email}</span>
@@ -154,25 +158,26 @@ export const AccessiblePortfolioView: React.FC = () => {
           </div>
         </section>
 
-        {/* Experience Section (Shani) */}
+        {/* Experience */}
         <section className="mb-16">
-          <h2 className={`text-2xl font-display font-bold mb-6 flex items-center gap-2 ${t.heading}`}>
-            <Briefcase className={`w-5 h-5 ${t.accentAmber}`} /> Work Experience
+          <h2 className={`text-2xl sm:text-3xl font-display font-semibold tracking-tight mb-6 flex items-center gap-2.5 ${t.heading}`}>
+            <Briefcase className={`w-5 h-5 ${t.accentAmber}`} />
+            <span>Work Experience</span>
           </h2>
-          <div className={`glass-card p-6 border ${t.cardBorder}`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
-              <h3 className={`text-lg font-bold ${t.heading}`}>{profileData.experience.role}</h3>
+          <div className={`glass-card p-6 sm:p-7 border ${t.cardBorder}`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+              <h3 className={`text-xl font-display font-semibold ${t.heading}`}>{profileData.experience.role}</h3>
               <span className={`text-xs font-mono ${t.subHeading}`}>
                 {profileData.experience.duration}
               </span>
             </div>
-            <p className={`text-xs font-mono mb-4 ${t.muted}`}>
-              {profileData.experience.company} • {profileData.experience.location}
+            <p className={`text-sm font-mono mb-5 ${t.muted}`}>
+              {profileData.experience.company} · {profileData.experience.location}
             </p>
-            <ul className={`space-y-2.5 text-xs ${t.body}`}>
+            <ul className={`space-y-3 text-sm leading-relaxed ${t.body}`}>
               {profileData.experience.highlights.map((h, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className={t.accentAmber}>•</span>
+                <li key={i} className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -180,21 +185,22 @@ export const AccessiblePortfolioView: React.FC = () => {
           </div>
         </section>
 
-        {/* Projects Section (Mangal) */}
+        {/* Projects */}
         <section className="mb-16">
-          <h2 className={`text-2xl font-display font-bold mb-6 flex items-center gap-2 ${t.heading}`}>
-            <span className="text-red-500">♂</span> Featured Projects
+          <h2 className={`text-2xl sm:text-3xl font-display font-semibold tracking-tight mb-6 flex items-center gap-2.5 ${t.heading}`}>
+            <Code2 className="w-5 h-5 text-red-500" />
+            <span>Projects</span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {projectsData.map((project) => (
               <div
                 key={project.id}
                 className={`glass-card p-6 border flex flex-col justify-between ${t.cardBorder}`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center justify-between mb-3">
                     <span
-                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${t.tagAmber}`}
+                      className={`text-xs font-mono px-2.5 py-0.5 rounded border ${t.tagAmber}`}
                     >
                       {project.category}
                     </span>
@@ -203,16 +209,17 @@ export const AccessiblePortfolioView: React.FC = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`View ${project.title} on GitHub`}
                         className={t.iconLink}
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     )}
                   </div>
-                  <h3 className={`text-base font-display font-bold mb-2 ${t.heading}`}>
+                  <h3 className={`text-lg font-display font-semibold mb-2 ${t.heading}`}>
                     {project.title}
                   </h3>
-                  <p className={`text-xs leading-relaxed mb-4 ${t.body}`}>
+                  <p className={`text-sm leading-relaxed mb-4 ${t.body}`}>
                     {project.description}
                   </p>
                 </div>
@@ -220,7 +227,7 @@ export const AccessiblePortfolioView: React.FC = () => {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded border ${t.tagNeutral}`}
+                      className={`text-xs font-mono px-2.5 py-0.5 rounded border ${t.tagNeutral}`}
                     >
                       {tech}
                     </span>
@@ -231,40 +238,47 @@ export const AccessiblePortfolioView: React.FC = () => {
           </div>
         </section>
 
-        {/* Skills & Problem Solving (Budh) */}
+        {/* Skills & DSA */}
         <section className="mb-16">
-          <h2 className={`text-2xl font-display font-bold mb-6 ${t.heading}`}>
-            Skills & Algorithms
+          <h2 className={`text-2xl sm:text-3xl font-display font-semibold tracking-tight mb-6 flex items-center gap-2.5 ${t.heading}`}>
+            <Layers className={`w-5 h-5 ${t.eyebrow}`} />
+            <span>Skills & Problem Solving</span>
           </h2>
-          <div className={`glass-card p-6 border mb-6 ${t.cardBorder}`}>
-            <p className={`text-xs font-mono uppercase tracking-wider mb-2 ${t.eyebrow}`}>
-              LeetCode & Problem Solving
+          <div className={`glass-card p-6 border mb-5 ${t.cardBorder}`}>
+            <p className={`text-xs font-mono mb-3 ${t.eyebrow}`}>
+              LeetCode & DSA
             </p>
-            <div className="flex flex-wrap gap-8">
+            <div className="flex flex-wrap gap-10">
               <div>
-                <p className={`text-3xl font-display font-bold ${t.heading}`}>600+</p>
-                <p className={`text-xs font-mono ${t.muted}`}>LeetCode Solved</p>
+                <p className={`text-3xl font-display font-semibold ${t.heading}`}>
+                  {profileData.metrics.leetcodeCount}
+                </p>
+                <p className={`text-xs font-mono ${t.muted}`}>LeetCode solved</p>
               </div>
               <div>
-                <p className={`text-3xl font-display font-bold ${t.subHeading}`}>1812</p>
-                <p className={`text-xs font-mono ${t.muted}`}>Contest Rating</p>
+                <p className={`text-3xl font-display font-semibold ${t.subHeading}`}>
+                  {profileData.metrics.leetcodeRating}
+                </p>
+                <p className={`text-xs font-mono ${t.muted}`}>Contest rating</p>
               </div>
               <div>
-                <p className={`text-3xl font-display font-bold ${t.heading}`}>1,200+</p>
-                <p className={`text-xs font-mono ${t.muted}`}>Total Solved Across Platforms</p>
+                <p className={`text-3xl font-display font-semibold ${t.heading}`}>
+                  {profileData.metrics.totalProblemsSolved}
+                </p>
+                <p className={`text-xs font-mono ${t.muted}`}>Total solved</p>
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {profileData.skills.map((grp) => (
-              <div key={grp.category} className={`glass-card p-4 border ${t.cardBorder}`}>
-                <h3 className={`text-xs font-mono uppercase mb-2 ${t.muted}`}>{grp.category}</h3>
-                <div className="flex flex-wrap gap-1.5">
+              <div key={grp.category} className={`glass-card p-5 border ${t.cardBorder}`}>
+                <h3 className={`text-xs font-mono mb-3 ${t.muted}`}>{grp.category}</h3>
+                <div className="flex flex-wrap gap-2">
                   {grp.skills.map((s) => (
                     <span
                       key={s}
-                      className={`text-xs font-mono px-2.5 py-1 rounded-full border ${t.tagCyan}`}
+                      className={`text-[13px] font-mono px-2.5 py-1 rounded-full border ${t.tagCyan}`}
                     >
                       {s}
                     </span>
@@ -275,38 +289,39 @@ export const AccessiblePortfolioView: React.FC = () => {
           </div>
         </section>
 
-        {/* Education & Certifications (Guru) */}
+        {/* Education & Certifications */}
         <section className="mb-16">
-          <h2 className={`text-2xl font-display font-bold mb-6 flex items-center gap-2 ${t.heading}`}>
-            <GraduationCap className={`w-5 h-5 ${t.accentAmber}`} /> Education & Honors
+          <h2 className={`text-2xl sm:text-3xl font-display font-semibold tracking-tight mb-6 flex items-center gap-2.5 ${t.heading}`}>
+            <GraduationCap className={`w-5 h-5 ${t.accentAmber}`} />
+            <span>Education & Certifications</span>
           </h2>
           <div className="space-y-4">
             <div className={`glass-card p-6 border ${t.cardBorder}`}>
-              <h3 className={`text-base font-display font-bold ${t.heading}`}>
+              <h3 className={`text-lg font-display font-semibold ${t.heading}`}>
                 {profileData.education.degree} in {profileData.education.major}
               </h3>
-              <p className={`text-xs font-mono mb-1 ${t.subHeading}`}>
-                {profileData.education.college} | {profileData.education.university}
+              <p className={`text-sm font-mono mb-1 ${t.subHeading}`}>
+                {profileData.education.college} · {profileData.education.university}
               </p>
-              <p className={`text-xs ${t.muted}`}>
-                {profileData.education.location} • {profileData.education.duration} • CGPA:{' '}
+              <p className={`text-xs font-mono ${t.muted}`}>
+                {profileData.education.location} · {profileData.education.duration} · CGPA:{' '}
                 {profileData.education.cgpa}
               </p>
             </div>
 
             <div className={`glass-card p-6 border ${t.cardBorder}`}>
-              <div className={`flex items-center gap-2 text-sm font-semibold mb-1 ${t.subHeading}`}>
-                <Award className="w-4 h-4" /> National Means-cum-Merit Scholarship
+              <div className={`flex items-center gap-2 text-base font-display font-semibold mb-1 ${t.subHeading}`}>
+                <Award className="w-4 h-4" />
+                <span>National Means-cum-Merit Scholarship</span>
               </div>
-              <p className={`text-xs ${t.body}`}>
-                National merit scholarship awarded in recognition of academic excellence.
+              <p className={`text-sm ${t.body}`}>
+                Awarded on academic merit at the national level.
               </p>
             </div>
 
-            {/* Verified Industry Certifications */}
-            <div className="space-y-4 pt-4">
-              <h3 className={`text-sm font-mono uppercase tracking-wider ${t.certTextAmber}`}>
-                Verified Industry Certifications
+            <div className="space-y-4 pt-3">
+              <h3 className={`text-xs font-mono ${t.certTextAmber}`}>
+                Certifications
               </h3>
               {profileData.certifications.map((cert) => (
                 <div
@@ -319,7 +334,7 @@ export const AccessiblePortfolioView: React.FC = () => {
                         <img
                           src={cert.badgeImage}
                           alt={cert.name}
-                          className="w-14 h-14 object-contain shrink-0 rounded-full bg-white/5 p-1 border border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.25)]"
+                          className="w-14 h-14 object-contain shrink-0 rounded-full bg-white/5 p-1 border border-amber-500/30"
                         />
                       ) : (
                         <div
@@ -329,21 +344,23 @@ export const AccessiblePortfolioView: React.FC = () => {
                         </div>
                       )}
                       <div>
-                        <h4 className={`text-base font-display font-bold ${t.heading}`}>
+                        <h4 className={`text-base font-display font-semibold ${t.heading}`}>
                           {cert.name}
                         </h4>
                         <p className={`text-xs font-mono ${t.subHeading}`}>
-                          {cert.issuer} {cert.issueDate && `• Issued ${cert.issueDate}`}{' '}
-                          {cert.validUntil && `• Valid until ${cert.validUntil}`}
+                          {cert.issuer}
+                          {cert.issueDate ? ` · Issued ${cert.issueDate}` : ''}
+                          {cert.validUntil ? ` · Valid until ${cert.validUntil}` : ''}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5">
                       <span
-                        className={`text-xs font-mono px-3 py-1 rounded-full border ${t.verifiedBadge}`}
+                        className={`inline-flex items-center gap-1 text-xs font-mono px-3 py-1 rounded-full border ${t.verifiedBadge}`}
                       >
-                        ✓ {cert.status}
+                        <Check className="w-3.5 h-3.5" />
+                        {cert.status}
                       </span>
                       {cert.credentialUrl && (
                         <a
@@ -353,7 +370,7 @@ export const AccessiblePortfolioView: React.FC = () => {
                           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono border transition-all cursor-pointer ${t.verifyLink}`}
                           title="Verify official Oracle University badge"
                         >
-                          <span>Verify Badge</span>
+                          <span>Verify</span>
                           <ExternalLink className={`w-3.5 h-3.5 ${t.accentAmber}`} />
                         </a>
                       )}
@@ -361,7 +378,7 @@ export const AccessiblePortfolioView: React.FC = () => {
                   </div>
 
                   {cert.description && (
-                    <p className={`text-xs leading-relaxed ${t.body}`}>{cert.description}</p>
+                    <p className={`text-sm leading-relaxed ${t.body}`}>{cert.description}</p>
                   )}
 
                   {cert.skills && cert.skills.length > 0 && (
@@ -369,7 +386,7 @@ export const AccessiblePortfolioView: React.FC = () => {
                       {cert.skills.map((s) => (
                         <span
                           key={s}
-                          className={`text-[11px] font-mono px-2.5 py-0.5 rounded border ${t.tagNeutral}`}
+                          className={`text-xs font-mono px-2.5 py-0.5 rounded border ${t.tagNeutral}`}
                         >
                           {s}
                         </span>
@@ -382,20 +399,21 @@ export const AccessiblePortfolioView: React.FC = () => {
           </div>
         </section>
 
-        {/* Generative AI & Autonomous Agents (Rahu) */}
+        {/* Applied AI */}
         <section className="mb-16">
-          <h2 className={`text-2xl font-display font-bold mb-6 flex items-center gap-2 ${t.heading}`}>
-            <Brain className={`w-5 h-5 ${t.accentIndigo}`} /> Generative AI & Autonomous Agents
+          <h2 className={`text-2xl sm:text-3xl font-display font-semibold tracking-tight mb-6 flex items-center gap-2.5 ${t.heading}`}>
+            <Brain className={`w-5 h-5 ${t.accentIndigo}`} />
+            <span>How I build AI features</span>
           </h2>
           <div className={`glass-card p-6 border space-y-4 ${t.cardBorder}`}>
-            <div className="flex flex-wrap gap-2 mb-2">
+            <div className="flex flex-wrap gap-2 mb-1">
               {[
                 'LangGraph',
-                'Advanced RAG',
-                'AI Guardrails',
+                'Hybrid RAG',
+                'Guardrails',
                 'OpenAI SDK',
-                'Model Context Protocol (MCP)',
-                'Google Agentic Dev Kit',
+                'MCP',
+                'Google ADK',
                 'NVIDIA NIM',
               ].map((tech) => (
                 <span
@@ -407,54 +425,50 @@ export const AccessiblePortfolioView: React.FC = () => {
               ))}
             </div>
 
-            <ul className={`space-y-2.5 text-xs ${t.body}`}>
+            <ul className={`space-y-3 text-sm leading-relaxed ${t.body}`}>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${t.accentIndigo}`} />
+                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-1 ${t.accentIndigo}`} />
                 <div>
-                  <strong className={t.heading}>LangGraph Multi-Agent Workflows:</strong> Built stateful cyclic graphs with conditional edge branching, reflection loops, self-correction nodes, and human-in-the-loop checkpoints.
+                  <strong className={t.heading}>LangGraph workflows:</strong> Split schema lookup, generation, validation, and retries into separate nodes with hard retry caps and human confirmation before writes.
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${t.accentIndigo}`} />
+                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-1 ${t.accentIndigo}`} />
                 <div>
-                  <strong className={t.heading}>Advanced Hybrid RAG:</strong> Engineered hybrid retrieval (dense vector embeddings + BM25 keyword search via Reciprocal Rank Fusion) with hierarchical parent-document chunking and cross-encoder semantic re-ranking.
+                  <strong className={t.heading}>Hybrid RAG:</strong> Combine dense embeddings with BM25 keyword search (Reciprocal Rank Fusion) and re-ranking so exact error codes and column names are not missed.
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${t.accentIndigo}`} />
+                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-1 ${t.accentIndigo}`} />
                 <div>
-                  <strong className={t.heading}>AI Safety & Guardrails:</strong> Configured NeMo Guardrails principles for prompt injection defense, automated PII sanitization, and output factuality checks against ground truth context.
+                  <strong className={t.heading}>Guardrails in code:</strong> Validate SQL as SELECT-only before running it, redact PII before external API calls, and validate JSON responses with Pydantic schemas.
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${t.accentIndigo}`} />
+                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-1 ${t.accentIndigo}`} />
                 <div>
-                  <strong className={t.heading}>OpenAI SDK & Tool Calling:</strong> Implemented structured function calling, parallel tool executions, SSE streaming, and deterministic Pydantic schema decoding.
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${t.accentIndigo}`} />
-                <div>
-                  <strong className={t.heading}>Model Context Protocol (MCP) & Google Agentic Kit:</strong> Built standardized MCP tool servers exposing filesystems, databases, and APIs over JSON-RPC, integrated with Google Agentic tools and Oracle certifications.
+                  <strong className={t.heading}>Tool calling & MCP:</strong> Expose APIs and databases behind small MCP servers and typed OpenAI SDK tool calls so model swaps stay cheap.
                 </div>
               </li>
             </ul>
           </div>
         </section>
 
-        {/* Celestial Dimensions Guide */}
+        {/* 3D Section Map */}
         <section className={`pt-8 border-t ${t.sectionDivider}`}>
           <h2 className={`text-xl font-display font-semibold mb-4 ${t.heading}`}>
-            The Celestial Dimensions
+            Sections in the 3D view
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             {worldsData.map((w) => (
-              <div key={w.id} className={`p-3 rounded-xl border ${t.worldCard}`}>
-                <p className={`text-xs font-bold flex items-center gap-1.5 ${t.heading}`}>
-                  <span style={{ color: w.color }}>{w.symbol}</span>
+              <div key={w.id} className={`p-3.5 rounded-xl border ${t.worldCard}`}>
+                <p className={`text-[13px] font-medium flex items-center gap-2 mb-0.5 ${t.heading}`}>
+                  <span style={{ color: w.color }} className="shrink-0">
+                    <CelestialIcon id={w.id} className="w-4 h-4" />
+                  </span>
                   <span>{w.realWorldIdentity}</span>
                 </p>
-                <p className={`text-[11px] font-mono ${t.muted}`}>{w.theme}</p>
+                <p className={`text-xs font-mono ${t.muted}`}>{w.theme}</p>
               </div>
             ))}
           </div>

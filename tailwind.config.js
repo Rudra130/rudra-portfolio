@@ -23,9 +23,9 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Noto Sans Devanagari"', 'Cinzel', 'serif', 'sans-serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['Geist', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+        body: ['Geist', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
         'glow-gold': '0 0 25px rgba(245, 158, 11, 0.4)',

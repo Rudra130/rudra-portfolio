@@ -12,9 +12,12 @@ import {
   Utensils,
   Brain,
   CheckCircle2,
+  Check,
   Code,
+  X,
 } from 'lucide-react';
 import { GithubIcon } from './icons/BrandIcons';
+import { CelestialIcon } from './icons/CelestialIcons';
 import { useUniverseStore } from '../../store/useUniverseStore';
 import { worldsData } from '../../data/worlds';
 import { profileData } from '../../data/profile';
@@ -34,7 +37,6 @@ export const WorldDrawer: React.FC = () => {
   const world =
     worldsData.find((w) => w.id === activeWorldId) || worldsData[0];
 
-  // Motion variants for glassmorphic drawer panel
   const drawerPanelVariants = {
     hidden: { x: '100%', opacity: 0 },
     visible: {
@@ -56,20 +58,19 @@ export const WorldDrawer: React.FC = () => {
     },
   };
 
-  // Staggered cascade container
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: prefersReduced ? 0 : 0.07,
-        delayChildren: prefersReduced ? 0 : 0.1,
+        staggerChildren: prefersReduced ? 0 : 0.06,
+        delayChildren: prefersReduced ? 0 : 0.08,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: prefersReduced ? 0 : 16 },
+    hidden: { opacity: 0, y: prefersReduced ? 0 : 14 },
     visible: {
       opacity: 1,
       y: 0,
@@ -82,7 +83,7 @@ export const WorldDrawer: React.FC = () => {
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: prefersReduced ? 0 : 20, scale: 0.98 },
+    hidden: { opacity: 0, y: prefersReduced ? 0 : 16, scale: 0.99 },
     visible: {
       opacity: 1,
       y: 0,
@@ -98,714 +99,725 @@ export const WorldDrawer: React.FC = () => {
   if (!activeWorldId) return null;
 
   return (
-    <>
-      {/* Main Right-Side Glassmorphic Panel with Staggered Framer Motion Animations */}
-      <AnimatePresence mode="wait">
-        {activeWorldId && (
+    <AnimatePresence mode="wait">
+      {activeWorldId && (
+        <motion.div
+          key={activeWorldId}
+          variants={drawerPanelVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="fixed right-0 top-0 bottom-0 z-30 w-full lg:w-[62%] xl:w-[58%] glass-panel overflow-y-auto px-6 sm:px-12 py-20 flex flex-col justify-start border-l border-white/10"
+        >
+          {/* Header */}
           <motion.div
-            key={activeWorldId}
-            variants={drawerPanelVariants}
+            variants={containerVariants}
             initial="hidden"
             animate="visible"
-            exit="exit"
-            className="fixed right-0 top-0 bottom-0 z-30 w-full lg:w-[62%] xl:w-[58%] glass-panel overflow-y-auto px-6 sm:px-12 py-20 flex flex-col justify-start border-l border-white/10"
+            className="mb-7 relative"
           >
-            {/* World Header with Staggered Motion */}
+            <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/5">
+              <button
+                onClick={closeDrawer}
+                className="group flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-amber-500/10 border border-white/10 hover:border-amber-500/30 text-slate-200 hover:text-amber-200 transition-all text-[13px] font-display font-medium cursor-pointer"
+                title="Return to overview (Esc)"
+              >
+                <ArrowLeft className="w-4 h-4 text-amber-400 group-hover:-translate-x-0.5 transition-transform" />
+                <span>Back to overview</span>
+              </button>
+
+              <button
+                onClick={closeDrawer}
+                aria-label="Close panel"
+                className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+                title="Close and return to overview (Esc)"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <motion.div variants={itemVariants} className="flex items-center gap-3.5 mb-2 pr-8">
+              <span
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border"
+                style={{
+                  color: world.color,
+                  backgroundColor: `${world.color}1a`,
+                  borderColor: `${world.color}4d`,
+                }}
+              >
+                <CelestialIcon id={world.id} className="w-5 h-5" />
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-display font-semibold text-white tracking-tight">
+                {world.realWorldIdentity}
+              </h2>
+            </motion.div>
+
+            <motion.p
+              variants={itemVariants}
+              className="text-sm font-mono mb-3"
+              style={{ color: world.color }}
+            >
+              {world.theme}
+            </motion.p>
+
+            <motion.p
+              variants={itemVariants}
+              className="text-sm sm:text-[15px] text-slate-300 max-w-2xl leading-relaxed"
+            >
+              {world.description}
+            </motion.p>
+          </motion.div>
+
+          {/* 1. ABOUT & CONTACT (SURYA) */}
+          {activeWorldId === 'surya' && (
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="mb-6 relative"
+              className="space-y-6"
             >
-              {/* Top Navigation Row inside Drawer */}
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
-                <button
-                  onClick={closeDrawer}
-                  className="group flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-amber-500/10 border border-white/10 hover:border-amber-500/30 text-slate-300 hover:text-amber-200 transition-all text-xs font-display cursor-pointer"
-                  title="Return to Solar System Overview (Esc)"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5 text-amber-400 group-hover:-translate-x-0.5 transition-transform" />
-                  <span>Back to Overview</span>
-                </button>
-
-                <button
-                  onClick={closeDrawer}
-                  className="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
-                  title="Close and return to overview (Esc)"
-                >
-                  <span className="text-lg leading-none">✕</span>
-                </button>
-              </div>
-
-              <motion.div variants={itemVariants} className="flex items-center gap-3 mb-1 pr-10">
-                <span className="text-2xl" style={{ color: world.color }}>
-                  {world.symbol}
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
-                  {world.realWorldIdentity}
-                </h2>
+              <motion.div
+                variants={itemVariants}
+                className="flex items-center gap-7 border-b border-white/10 pb-2.5 text-sm font-body"
+              >
+                {['Overview', 'Biography', 'Resume', 'Contact'].map((tab) => (
+                  <button
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`pb-1 transition-all relative cursor-pointer ${
+                      activeTab === tab
+                        ? 'text-amber-400 font-semibold'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {tab}
+                    {activeTab === tab && (
+                      <span className="absolute bottom-[-11px] left-0 right-0 h-[2px] bg-amber-400 rounded-full" />
+                    )}
+                  </button>
+                ))}
               </motion.div>
 
-              <motion.h3
-                variants={itemVariants}
-                className="text-sm sm:text-base font-display font-medium tracking-wide mb-3"
-                style={{ color: world.color }}
-              >
-                {world.theme}
-              </motion.h3>
+              {activeTab === 'Overview' && (
+                <motion.div variants={itemVariants} className="space-y-5">
+                  <div className="glass-card p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 border border-white/10 shadow-2xl">
+                    <img
+                      src="/assets/user-photos/profile/profile-main.webp"
+                      alt={profileData.name}
+                      className="w-28 h-36 sm:w-32 sm:h-40 rounded-2xl object-cover object-center border border-white/15 shadow-2xl shrink-0"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src =
+                          '/assets/user-photos/profile/profile-main.jpg';
+                      }}
+                    />
 
-              <motion.p
-                variants={itemVariants}
-                className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed"
-              >
-                {world.description}
-              </motion.p>
-            </motion.div>
+                    <div className="flex flex-col text-center sm:text-left flex-1">
+                      <h4 className="text-2xl font-display font-semibold text-white mb-1">
+                        {profileData.name}
+                      </h4>
+                      <p className="text-xs font-mono text-amber-300/90 mb-3">
+                        {profileData.titles.join(' · ')}
+                      </p>
+                      <p className="text-sm text-slate-300 leading-relaxed mb-5">
+                        {profileData.summary}
+                      </p>
 
-            {/* 1. SURYA: THE CORE IDENTITY */}
-            {activeWorldId === 'surya' && (
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="space-y-6"
-              >
-                {/* Tabs for Surya */}
-                <motion.div
-                  variants={itemVariants}
-                  className="flex items-center gap-7 border-b border-white/10 pb-2.5 text-xs font-body"
-                >
-                  {['Overview', 'Biography', 'Resume', 'Contact'].map((tab) => (
-                    <button
-                      key={tab}
-                      onClick={() => setActiveTab(tab)}
-                      className={`pb-1 transition-all relative ${
-                        activeTab === tab
-                          ? 'text-amber-400 font-semibold'
-                          : 'text-slate-400 hover:text-slate-200'
-                      }`}
-                    >
-                      {tab}
-                      {activeTab === tab && (
-                        <span className="absolute bottom-[-11px] left-0 right-0 h-[2px] bg-amber-400 rounded-full" />
-                      )}
-                    </button>
-                  ))}
-                </motion.div>
-
-                {/* Overview Tab Content */}
-                {activeTab === 'Overview' && (
-                  <motion.div variants={itemVariants} className="space-y-5">
-                    {/* Profile Card */}
-                    <div className="glass-card p-6 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10 shadow-2xl">
-                      {/* Portrait photo of Rudra Tiwari */}
-                      <img
-                        src="/assets/user-photos/profile/profile-main.webp"
-                        alt={profileData.name}
-                        className="w-28 h-36 sm:w-32 sm:h-40 rounded-2xl object-cover object-center border border-white/15 shadow-2xl shrink-0"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src =
-                            '/assets/user-photos/profile/profile-main.jpg';
-                        }}
-                      />
-
-                      <div className="flex flex-col text-center sm:text-left flex-1">
-                        <h4 className="text-xl font-display font-bold text-white mb-0.5">
-                          {profileData.name}
-                        </h4>
-                        <p className="text-xs font-body text-slate-300 mb-2.5">
-                          {profileData.titles.join(' | ')}
-                        </p>
-                        <p className="text-xs text-slate-300/90 leading-relaxed mb-4">
-                          {profileData.summary}
-                        </p>
-
-                        {/* Stats Trio */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-white/10">
-                          <div className="flex items-center gap-2 text-left">
-                            <GraduationCap className="w-4 h-4 text-amber-400 shrink-0" />
-                            <div>
-                              <p className="text-[11px] font-semibold text-slate-200">
-                                {profileData.education.degree}{' '}
-                                {profileData.education.major.split(' ')[0]}
-                              </p>
-                              <p className="text-[10px] text-slate-400">
-                                {profileData.education.college}
-                              </p>
-                            </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10">
+                        <div className="flex items-start gap-2.5 text-left">
+                          <GraduationCap className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                          <div>
+                            <p className="text-[13px] font-medium text-slate-100">
+                              {profileData.education.degree} CSE
+                            </p>
+                            <p className="text-xs text-slate-400">
+                              {profileData.education.college}
+                            </p>
                           </div>
+                        </div>
 
-                          <div className="flex items-center gap-2 text-left">
-                            <Award className="w-4 h-4 text-amber-400 shrink-0" />
-                            <div>
-                              <p className="text-[11px] font-semibold text-slate-200">
-                                {profileData.metrics.cgpa}
-                              </p>
-                              <p className="text-[10px] text-slate-400">
-                                (Graduated May 2026)
-                              </p>
-                            </div>
+                        <div className="flex items-start gap-2.5 text-left">
+                          <Award className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                          <div>
+                            <p className="text-[13px] font-medium text-slate-100">
+                              {profileData.metrics.cgpa}
+                            </p>
+                            <p className="text-xs text-slate-400">
+                              Class of 2026
+                            </p>
                           </div>
+                        </div>
 
-                          <div className="flex items-center gap-2 text-left">
-                            <Briefcase className="w-4 h-4 text-amber-400 shrink-0" />
-                            <div>
-                              <p className="text-[11px] font-semibold text-slate-200">
-                                {profileData.metrics.experienceMonths}
-                              </p>
-                              <p className="text-[10px] text-slate-400">
-                                Software Engineering
-                              </p>
-                            </div>
+                        <div className="flex items-start gap-2.5 text-left">
+                          <Briefcase className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                          <div>
+                            <p className="text-[13px] font-medium text-slate-100">
+                              {profileData.metrics.experienceMonths}
+                            </p>
+                            <p className="text-xs text-slate-400">
+                              Salescode AI
+                            </p>
                           </div>
                         </div>
                       </div>
                     </div>
+                  </div>
 
-                    {/* CTAs */}
-                    <div className="flex flex-wrap items-center gap-4 pt-1">
-                      <a
-                        href={profileData.resumePath}
-                        download="Rudra_Tiwari_Resume.pdf"
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-semibold text-xs tracking-wide shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:shadow-[0_0_28px_rgba(245,158,11,0.65)] hover:scale-105 active:scale-95 transition-all"
-                      >
-                        <span>Download Resume</span>
-                        <Download className="w-3.5 h-3.5" />
-                      </a>
-
-                      <a
-                        href={`mailto:${profileData.email}`}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-slate-900/60 border border-white/10 text-slate-200 font-medium text-xs tracking-wide hover:bg-slate-800/80 hover:text-white transition-all"
-                      >
-                        <span>Get in Touch</span>
-                        <Mail className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* Biography Tab */}
-                {activeTab === 'Biography' && (
-                  <motion.div
-                    variants={itemVariants}
-                    className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed font-body glass-card p-6 border border-white/10"
-                  >
-                    <p>
-                      I am a Software Engineer and Computer Science graduate from{' '}
-                      <strong>
-                        ABES Engineering College / Dr. A.P.J. Abdul Kalam Technical
-                        University
-                      </strong>{' '}
-                      with a CGPA of <strong>8.02/10</strong>.
-                    </p>
-                    <p>
-                      My engineering experience includes production software
-                      engineering at <strong>Salescode AI</strong> (Gurugram,
-                      India), where I engineered microservices and REST APIs for
-                      authentication, OAuth 2.0 / SSO adopted across 10 services,
-                      and OpenTelemetry observability pipelines.
-                    </p>
-                    <p>
-                      Beyond production systems, I have solved over{' '}
-                      <strong>1,200 algorithmic problems</strong> (600+ on
-                      LeetCode with an <strong>1812 rating</strong>), earned the
-                      prestigious <strong>National Means-cum-Merit Scholarship</strong>,
-                      and continuously build AI agent workflows using LangGraph and
-                      NVIDIA NIM.
-                    </p>
-                  </motion.div>
-                )}
-
-                {/* Resume Tab */}
-                {activeTab === 'Resume' && (
-                  <motion.div
-                    variants={itemVariants}
-                    className="glass-card p-6 border border-white/10 space-y-4 text-center"
-                  >
-                    <h4 className="text-base font-display font-semibold text-white">
-                      Curriculum Vitae
-                    </h4>
-                    <p className="text-xs text-slate-400 max-w-md mx-auto">
-                      Download the complete verified curriculum vitae of Rudra
-                      Tiwari detailing production engineering at Salescode AI, AI
-                      projects, certifications, and academic achievements.
-                    </p>
+                  <div className="flex flex-wrap items-center gap-3.5 pt-1">
                     <a
                       href={profileData.resumePath}
                       download="Rudra_Tiwari_Resume.pdf"
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amber-500 text-slate-950 font-semibold text-xs tracking-wide hover:bg-amber-400 transition-all"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 transition-colors"
                     >
+                      <span>Download Resume</span>
                       <Download className="w-4 h-4" />
-                      <span>Download PDF Document</span>
                     </a>
-                  </motion.div>
-                )}
 
-                {/* Contact Tab */}
-                {activeTab === 'Contact' && (
-                  <motion.div
-                    variants={itemVariants}
-                    className="glass-card p-6 border border-white/10 space-y-4"
-                  >
-                    <h4 className="text-base font-display font-semibold text-white">
-                      Direct Outreach
-                    </h4>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      Open for software engineering opportunities, AI architectures,
-                      and technical collaborations.
-                    </p>
-                    <div className="space-y-3 pt-1">
-                      <a
-                        href={`mailto:${profileData.email}`}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 text-slate-200 text-xs font-mono transition-all"
-                      >
-                        <Mail className="w-4 h-4 text-amber-400" />
-                        <span>{profileData.email}</span>
-                      </a>
-                      <a
-                        href={profileData.linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 text-slate-200 text-xs font-mono transition-all"
-                      >
-                        <ExternalLink className="w-4 h-4 text-amber-400" />
-                        <span>linkedin.com/in/rudratiwari1306</span>
-                      </a>
-                    </div>
-                  </motion.div>
-                )}
-              </motion.div>
-            )}
+                    <a
+                      href={`mailto:${profileData.email}`}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-slate-900/70 border border-white/10 text-slate-100 font-medium text-sm hover:bg-slate-800/80 transition-colors"
+                    >
+                      <span>Email me</span>
+                      <Mail className="w-4 h-4" />
+                    </a>
+                  </div>
+                </motion.div>
+              )}
 
-            {/* 2. MANGAL: THE WORLD OF ACTION */}
-            {activeWorldId === 'mangal' && (
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="space-y-6"
-              >
-                {/* Filter Category Pills */}
+              {activeTab === 'Biography' && (
                 <motion.div
                   variants={itemVariants}
-                  className="flex flex-wrap items-center gap-2.5"
+                  className="space-y-4 text-[15px] text-slate-300 leading-relaxed font-body glass-card p-6 border border-white/10"
                 >
-                  {['All', 'AI / ML', 'Full-Stack', 'Systems', 'Tooling'].map(
-                    (cat) => (
-                      <button
-                        key={cat}
-                        onClick={() => setProjectCategory(cat)}
-                        className={`px-4 py-1.5 rounded-full text-xs font-body transition-all ${
-                          projectCategory === cat
-                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_12px_rgba(245,158,11,0.25)]'
-                            : 'bg-slate-900/60 text-slate-400 border border-white/5 hover:border-white/20 hover:text-white'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    )
-                  )}
+                  <p>
+                    I finished my B.Tech in Computer Science at{' '}
+                    <strong className="text-white font-medium">
+                      ABES Engineering College (AKTU)
+                    </strong>{' '}
+                    with an <strong className="text-white font-medium">8.02/10</strong> CGPA.
+                  </p>
+                  <p>
+                    Most recently I worked as a Software Engineer at{' '}
+                    <strong className="text-white font-medium">Salescode AI</strong> in
+                    Gurugram. My day-to-day work was Java/Spring Boot backend
+                    services—shared OAuth 2.0 and SSO auth adopted across 10
+                    services, multi-device session management, OpenTelemetry
+                    tracing, and a self-service Auth Configuration Portal so teams
+                    could change login rules without backend PRs.
+                  </p>
+                  <p>
+                    On the side, I have solved over{' '}
+                    <strong className="text-white font-medium">1,200 DSA problems</strong>{' '}
+                    (600+ on LeetCode, <strong className="text-white font-medium">1812 rating</strong>),
+                    received the National Means-cum-Merit Scholarship, and build
+                    practical AI tools using LangGraph, Spring AI, and NVIDIA NIM.
+                  </p>
                 </motion.div>
+              )}
 
-                {/* Project Cards (Grid with Hover Depth & Elevation - Requirements 13 & 14) */}
+              {activeTab === 'Resume' && (
                 <motion.div
-                  variants={containerVariants}
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+                  variants={itemVariants}
+                  className="glass-card p-6 border border-white/10 space-y-4 text-center"
                 >
-                  {projectsData
-                    .filter((p) => {
-                      if (projectCategory === 'All') return true;
-                      return p.category
-                        .toLowerCase()
-                        .includes(projectCategory.toLowerCase());
-                    })
-                    .map((project) => (
-                      <motion.div
-                        key={project.id}
-                        variants={cardVariants}
-                        whileHover={
-                          prefersReduced
-                            ? undefined
-                            : {
-                                y: -6,
-                                scale: 1.02,
-                                boxShadow:
-                                  '0 20px 30px -10px rgba(0, 0, 0, 0.5), 0 0 25px rgba(239, 68, 68, 0.25)',
-                                transition: {
-                                  type: 'spring',
-                                  stiffness: 400,
-                                  damping: 25,
-                                },
-                              }
-                        }
-                        whileTap={{ scale: 0.98 }}
-                        className="glass-card p-5 border border-white/10 flex flex-col justify-between group hover:border-red-500/40 hover:bg-slate-900/80 transition-all duration-300 cursor-default"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
-                              {project.iconType === 'database' && (
-                                <Database className="w-4 h-4" />
-                              )}
-                              {project.iconType === 'brain' && (
-                                <Brain className="w-4 h-4" />
-                              )}
-                              {project.iconType === 'cutlery' && (
-                                <Utensils className="w-4 h-4" />
-                              )}
-                              {project.iconType === 'code' && (
-                                <Code className="w-4 h-4" />
-                              )}
-                              {![
-                                'database',
-                                'brain',
-                                'cutlery',
-                                'code',
-                              ].includes(project.iconType) && (
-                                <Code className="w-4 h-4" />
-                              )}
-                            </div>
+                  <h4 className="text-lg font-display font-semibold text-white">
+                    Resume (PDF)
+                  </h4>
+                  <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+                    One-page PDF covering my work at Salescode AI, projects, tech
+                    stack, certifications, and education.
+                  </p>
+                  <a
+                    href={profileData.resumePath}
+                    download="Rudra_Tiwari_Resume.pdf"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download PDF</span>
+                  </a>
+                </motion.div>
+              )}
+
+              {activeTab === 'Contact' && (
+                <motion.div
+                  variants={itemVariants}
+                  className="glass-card p-6 border border-white/10 space-y-4"
+                >
+                  <h4 className="text-lg font-display font-semibold text-white">
+                    Get in touch
+                  </h4>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Open to software engineering roles (backend, full-stack, or
+                    applied AI). Email is the fastest way to reach me.
+                  </p>
+                  <div className="space-y-3 pt-1">
+                    <a
+                      href={`mailto:${profileData.email}`}
+                      className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 text-slate-100 text-sm font-mono transition-all"
+                    >
+                      <Mail className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>{profileData.email}</span>
+                    </a>
+                    <a
+                      href={profileData.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 text-slate-100 text-sm font-mono transition-all"
+                    >
+                      <ExternalLink className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>linkedin.com/in/rudratiwari1306</span>
+                    </a>
+                    <a
+                      href={profileData.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 text-slate-100 text-sm font-mono transition-all"
+                    >
+                      <GithubIcon className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>github.com/Rudra130</span>
+                    </a>
+                  </div>
+                </motion.div>
+              )}
+            </motion.div>
+          )}
+
+          {/* 2. PROJECTS (MANGAL) */}
+          {activeWorldId === 'mangal' && (
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="space-y-6"
+            >
+              <motion.div
+                variants={itemVariants}
+                className="flex flex-wrap items-center gap-2.5"
+              >
+                {['All', 'AI / ML', 'Full-Stack', 'Systems', 'Tooling'].map(
+                  (cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setProjectCategory(cat)}
+                      className={`px-4 py-1.5 rounded-full text-[13px] font-body transition-all cursor-pointer ${
+                        projectCategory === cat
+                          ? 'bg-amber-500/20 text-amber-200 border border-amber-500/50'
+                          : 'bg-slate-900/60 text-slate-400 border border-white/10 hover:border-white/25 hover:text-white'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  )
+                )}
+              </motion.div>
+
+              <motion.div
+                variants={containerVariants}
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              >
+                {projectsData
+                  .filter((p) => {
+                    if (projectCategory === 'All') return true;
+                    return p.category
+                      .toLowerCase()
+                      .includes(projectCategory.toLowerCase());
+                  })
+                  .map((project) => (
+                    <motion.div
+                      key={project.id}
+                      variants={cardVariants}
+                      whileHover={
+                        prefersReduced
+                          ? undefined
+                          : {
+                              y: -4,
+                              transition: {
+                                type: 'spring',
+                                stiffness: 400,
+                                damping: 25,
+                              },
+                            }
+                      }
+                      className="glass-card p-5 border border-white/10 flex flex-col justify-between group hover:border-red-500/40 hover:bg-slate-900/80 transition-all duration-300"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="w-9 h-9 rounded-lg bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400">
+                            {project.iconType === 'database' && (
+                              <Database className="w-4 h-4" />
+                            )}
+                            {project.iconType === 'brain' && (
+                              <Brain className="w-4 h-4" />
+                            )}
+                            {project.iconType === 'cutlery' && (
+                              <Utensils className="w-4 h-4" />
+                            )}
+                            {project.iconType === 'code' && (
+                              <Code className="w-4 h-4" />
+                            )}
+                          </div>
+                          {project.githubUrl && (
                             <a
                               href={project.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="text-slate-400 hover:text-white transition-colors p-1"
                               title="View on GitHub"
+                              aria-label={`View ${project.title} on GitHub`}
                             >
-                              <ExternalLink className="w-3.5 h-3.5" />
+                              <ExternalLink className="w-4 h-4" />
                             </a>
-                          </div>
-                          <h4 className="text-sm font-display font-bold text-white mb-1.5 group-hover:text-amber-300 transition-colors">
-                            {project.title}
-                          </h4>
-                          <p className="text-[11px] text-slate-300 leading-relaxed mb-4">
-                            {project.tagline}
-                          </p>
+                          )}
                         </div>
-                        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5">
-                          {project.technologies.slice(0, 3).map((t) => (
-                            <span
-                              key={t}
-                              className="px-2 py-0.5 rounded-full bg-white/5 border border-white/5 text-[9px] font-mono text-slate-300"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                      </motion.div>
-                    ))}
-                </motion.div>
-
-                {/* Direct GitHub Profile Link Banner */}
-                <motion.div
-                  variants={itemVariants}
-                  className="flex flex-wrap items-center justify-between p-4 rounded-xl bg-slate-900/70 border border-white/10 gap-3 mt-2"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <GithubIcon className="w-5 h-5 text-amber-400" />
-                    <div>
-                      <span className="text-xs font-semibold text-white block">
-                        GitHub Repositories (@Rudra130)
-                      </span>
-                      <span className="text-[11px] text-slate-400">
-                        Browse all 26 public repositories, algorithms, and AI
-                        agent architectures.
-                      </span>
-                    </div>
-                  </div>
-                  <a
-                    href="https://github.com/Rudra130"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-semibold text-xs hover:brightness-110 shadow-lg transition-all"
-                  >
-                    <span>github.com/Rudra130</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </motion.div>
-              </motion.div>
-            )}
-
-            {/* 3. BUDH: INTELLIGENCE NETWORK */}
-            {activeWorldId === 'budh' && (
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="space-y-6"
-              >
-                <motion.div
-                  variants={itemVariants}
-                  className="glass-card p-6 border border-cyan-500/30 bg-gradient-to-br from-cyan-950/20 to-transparent"
-                >
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-cyan-300 mb-2">
-                    Problem-Solving & Algorithms
-                  </h4>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-left">
-                    <div>
-                      <p className="text-2xl font-display font-bold text-white">
-                        600+
-                      </p>
-                      <p className="text-[11px] font-mono text-slate-400">
-                        LeetCode Solved
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-display font-bold text-amber-400">
-                        1812
-                      </p>
-                      <p className="text-[11px] font-mono text-slate-400">
-                        Contest Rating
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-display font-bold text-white">
-                        1,200+
-                      </p>
-                      <p className="text-[11px] font-mono text-slate-400">
-                        Total Solved
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                <motion.div variants={itemVariants} className="space-y-3">
-                  {profileData.skills.map((group) => (
-                    <div
-                      key={group.category}
-                      className="glass-card p-4 border border-white/5"
-                    >
-                      <p className="text-[11px] font-mono uppercase text-slate-400 mb-2 tracking-wider">
-                        {group.category}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {group.skills.map((skill) => (
+                        <h4 className="text-base font-display font-semibold text-white mb-1.5 group-hover:text-amber-300 transition-colors">
+                          {project.title}
+                        </h4>
+                        <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                          {project.tagline}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5">
+                        {project.technologies.slice(0, 4).map((t) => (
                           <span
-                            key={skill}
-                            className="px-3 py-1 rounded-full bg-cyan-950/30 border border-cyan-500/20 text-cyan-200 text-xs font-mono"
+                            key={t}
+                            className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300"
                           >
-                            {skill}
+                            {t}
                           </span>
                         ))}
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
-                </motion.div>
               </motion.div>
-            )}
 
-            {/* 4. GURU: KNOWLEDGE & WISDOM */}
-            {activeWorldId === 'guru' && (
               <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="space-y-6"
+                variants={itemVariants}
+                className="flex flex-wrap items-center justify-between p-4 rounded-xl bg-slate-900/70 border border-white/10 gap-3 mt-2"
               >
-                <motion.div
-                  variants={itemVariants}
-                  className="glass-card p-6 border border-amber-500/20 space-y-3"
-                >
-                  <div className="flex items-start gap-3">
-                    <GraduationCap className="w-6 h-6 text-amber-400 shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="text-base font-display font-bold text-white">
-                        {profileData.education.degree} in{' '}
-                        {profileData.education.major}
-                      </h4>
-                      <p className="text-xs font-body text-amber-400 mb-1">
-                        {profileData.education.college} |{' '}
-                        {profileData.education.university}
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        {profileData.education.location} •{' '}
-                        {profileData.education.duration} • CGPA:{' '}
-                        <span className="text-white font-semibold">
-                          {profileData.education.cgpa}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  variants={itemVariants}
-                  className="glass-card p-6 border border-amber-500/20 space-y-2"
-                >
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-amber-300 flex items-center gap-2">
-                    <Award className="w-4 h-4 text-amber-400" /> National Honor
-                  </h4>
-                  <p className="text-sm font-display font-semibold text-white">
-                    National Means-cum-Merit Scholarship Recipient
-                  </p>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Awarded prestigious merit-based national scholarship in
-                    recognition of high academic achievement.
-                  </p>
-                </motion.div>
-
-                <motion.div variants={itemVariants} className="space-y-3">
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                    Industry Certifications & Credentials
-                  </p>
-                  {profileData.certifications.map((cert) => (
-                    <div
-                      key={cert.name}
-                      className="glass-card p-5 border border-white/10 space-y-3 hover:border-amber-500/40 transition-all"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div className="flex items-center gap-3.5">
-                          {cert.badgeImage ? (
-                            <img
-                              src={cert.badgeImage}
-                              alt={cert.name}
-                              className="w-12 h-12 object-contain shrink-0 rounded-full bg-white/5 p-1 border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.25)]"
-                            />
-                          ) : (
-                            <div className="w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
-                              <CheckCircle2 className="w-5 h-5 text-amber-400" />
-                            </div>
-                          )}
-                          <div>
-                            <h5 className="text-sm font-display font-bold text-white leading-snug">
-                              {cert.name}
-                            </h5>
-                            <p className="text-[11px] font-mono text-amber-400">
-                              {cert.issuer} {cert.issueDate && `• Issued ${cert.issueDate}`}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
-                          <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-                            ✓ {cert.status}
-                          </span>
-                          {cert.credentialUrl && (
-                            <a
-                              href={cert.credentialUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/40 hover:bg-amber-500/20 hover:text-white transition-all cursor-pointer"
-                              title="Verify official Oracle badge"
-                            >
-                              <span>Verify Badge</span>
-                              <ExternalLink className="w-3 h-3 text-amber-400" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-
-                      {cert.description && (
-                        <p className="text-xs text-slate-300 leading-relaxed pt-1">
-                          {cert.description}
-                        </p>
-                      )}
-
-                      {cert.skills && cert.skills.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {cert.skills.map((s) => (
-                            <span
-                              key={s}
-                              className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5"
-                            >
-                              {s}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </motion.div>
-              </motion.div>
-            )}
-
-            {/* 5. SHANI: TIMELINE OF KARMA */}
-            {activeWorldId === 'shani' && (
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="space-y-6"
-              >
-                <motion.div
-                  variants={itemVariants}
-                  className="glass-card p-6 border border-stone-500/30"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-base font-display font-bold text-white">
-                      {profileData.experience.role}
-                    </h4>
-                    <span className="text-xs font-mono text-amber-400">
-                      {profileData.experience.duration}
+                <div className="flex items-center gap-3">
+                  <GithubIcon className="w-5 h-5 text-amber-400 shrink-0" />
+                  <div>
+                    <span className="text-sm font-semibold text-white block">
+                      GitHub (@Rudra130)
+                    </span>
+                    <span className="text-xs text-slate-400">
+                      Source code for projects, experiments, and DSA solutions.
                     </span>
                   </div>
-                  <p className="text-xs font-body text-stone-300 mb-4">
-                    {profileData.experience.company} •{' '}
-                    {profileData.experience.location}
-                  </p>
-
-                  <div className="space-y-3">
-                    {profileData.experience.highlights.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed"
-                      >
-                        <span className="text-amber-400 mt-0.5">•</span>
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-
-            {/* 6. RAHU: FRONTIER OF INNOVATION */}
-            {activeWorldId === 'rahu' && (
-              <RahuGenAIContent
-                containerVariants={containerVariants}
-                itemVariants={itemVariants}
-              />
-            )}
-
-            {/* 7. SHUKRA: CREATIVITY & AESTHETICS */}
-            {activeWorldId === 'shukra' && (
-              <ShukraDesignContent
-                containerVariants={containerVariants}
-                itemVariants={itemVariants}
-              />
-            )}
-
-            {/* 9. KETU: SPACE OF REFLECTION */}
-            {activeWorldId === 'ketu' && (
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="space-y-5"
-              >
-                <motion.div
-                  variants={itemVariants}
-                  className="glass-card p-6 border border-teal-500/30 space-y-4"
+                </div>
+                <a
+                  href="https://github.com/Rudra130"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500 text-slate-950 font-semibold text-[13px] hover:bg-amber-400 transition-colors"
                 >
-                  <h4 className="text-base font-display font-bold text-white">
-                    Philosophy of Engineering
-                  </h4>
-                  <p className="text-xs text-slate-300 leading-relaxed italic">
-                    “Code is transient; clean architecture and reliable systems
-                    endure.”
-                  </p>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    Solving 1,200+ algorithmic problems taught me patience with
-                    complex states. Deploying microservices across 10 lines of
-                    business taught me discipline and empathy for engineers
-                    consuming my APIs.
-                  </p>
-                </motion.div>
+                  <span>github.com/Rudra130</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </motion.div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+            </motion.div>
+          )}
+
+          {/* 3. SKILLS & DSA (BUDH) */}
+          {activeWorldId === 'budh' && (
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="space-y-6"
+            >
+              <motion.div
+                variants={itemVariants}
+                className="glass-card p-6 border border-cyan-500/30 bg-gradient-to-br from-cyan-950/20 to-transparent"
+              >
+                <h4 className="text-xs font-mono text-cyan-300 mb-3">
+                  Problem solving & LeetCode
+                </h4>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-left">
+                  <div>
+                    <p className="text-3xl font-display font-semibold text-white">
+                      {profileData.metrics.leetcodeCount}
+                    </p>
+                    <p className="text-xs font-mono text-slate-400">
+                      LeetCode solved
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-3xl font-display font-semibold text-amber-400">
+                      {profileData.metrics.leetcodeRating}
+                    </p>
+                    <p className="text-xs font-mono text-slate-400">
+                      Contest rating
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-3xl font-display font-semibold text-white">
+                      {profileData.metrics.totalProblemsSolved}
+                    </p>
+                    <p className="text-xs font-mono text-slate-400">
+                      Total solved
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="space-y-3">
+                {profileData.skills.map((group) => (
+                  <div
+                    key={group.category}
+                    className="glass-card p-4 border border-white/10"
+                  >
+                    <p className="text-xs font-mono text-slate-400 mb-2.5">
+                      {group.category}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {group.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1 rounded-full bg-cyan-950/35 border border-cyan-500/25 text-cyan-100 text-[13px] font-mono"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </motion.div>
+          )}
+
+          {/* 4. EDUCATION & CERTS (GURU) */}
+          {activeWorldId === 'guru' && (
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="space-y-6"
+            >
+              <motion.div
+                variants={itemVariants}
+                className="glass-card p-6 border border-amber-500/20 space-y-2"
+              >
+                <div className="flex items-start gap-3.5">
+                  <GraduationCap className="w-6 h-6 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="text-lg font-display font-semibold text-white">
+                      {profileData.education.degree} in{' '}
+                      {profileData.education.major}
+                    </h4>
+                    <p className="text-sm font-body text-amber-300 mb-1">
+                      {profileData.education.college} ·{' '}
+                      {profileData.education.university}
+                    </p>
+                    <p className="text-xs font-mono text-slate-400">
+                      {profileData.education.location} ·{' '}
+                      {profileData.education.duration} · CGPA:{' '}
+                      <span className="text-white font-medium">
+                        {profileData.education.cgpa}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                variants={itemVariants}
+                className="glass-card p-6 border border-amber-500/20 space-y-2"
+              >
+                <h4 className="text-xs font-mono text-amber-300 flex items-center gap-2">
+                  <Award className="w-4 h-4 text-amber-400" />
+                  <span>Scholarship</span>
+                </h4>
+                <p className="text-base font-display font-semibold text-white">
+                  National Means-cum-Merit Scholarship
+                </p>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Awarded on academic merit at the national level.
+                </p>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="space-y-3">
+                <p className="text-xs font-mono text-slate-400">
+                  Certifications
+                </p>
+                {profileData.certifications.map((cert) => (
+                  <div
+                    key={cert.name}
+                    className="glass-card p-5 border border-white/10 space-y-3 hover:border-amber-500/40 transition-all"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-center gap-3.5">
+                        {cert.badgeImage ? (
+                          <img
+                            src={cert.badgeImage}
+                            alt={cert.name}
+                            className="w-12 h-12 object-contain shrink-0 rounded-full bg-white/5 p-1 border border-amber-500/30"
+                          />
+                        ) : (
+                          <div className="w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
+                            <CheckCircle2 className="w-5 h-5 text-amber-400" />
+                          </div>
+                        )}
+                        <div>
+                          <h5 className="text-[15px] font-display font-semibold text-white leading-snug">
+                            {cert.name}
+                          </h5>
+                          <p className="text-xs font-mono text-amber-300">
+                            {cert.issuer}
+                            {cert.issueDate ? ` · Issued ${cert.issueDate}` : ''}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+                        <span className="inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                          <Check className="w-3.5 h-3.5" />
+                          {cert.status}
+                        </span>
+                        {cert.credentialUrl && (
+                          <a
+                            href={cert.credentialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/40 hover:bg-amber-500/20 hover:text-white transition-all cursor-pointer"
+                            title="Verify official Oracle badge"
+                          >
+                            <span>Verify</span>
+                            <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    {cert.description && (
+                      <p className="text-sm text-slate-300 leading-relaxed pt-1">
+                        {cert.description}
+                      </p>
+                    )}
+
+                    {cert.skills && cert.skills.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {cert.skills.map((s) => (
+                          <span
+                            key={s}
+                            className="text-xs font-mono px-2.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10"
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </motion.div>
+            </motion.div>
+          )}
+
+          {/* 5. WORK EXPERIENCE (SHANI) */}
+          {activeWorldId === 'shani' && (
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="space-y-6"
+            >
+              <motion.div
+                variants={itemVariants}
+                className="glass-card p-6 border border-stone-500/30"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                  <h4 className="text-xl font-display font-semibold text-white">
+                    {profileData.experience.role}
+                  </h4>
+                  <span className="text-xs font-mono text-amber-400">
+                    {profileData.experience.duration}
+                  </span>
+                </div>
+                <p className="text-sm font-mono text-stone-300 mb-5">
+                  {profileData.experience.company} ·{' '}
+                  {profileData.experience.location}
+                </p>
+
+                <ul className="space-y-3.5">
+                  {profileData.experience.highlights.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </motion.div>
+          )}
+
+          {/* 6. APPLIED AI & AGENTS (RAHU) */}
+          {activeWorldId === 'rahu' && (
+            <RahuGenAIContent
+              containerVariants={containerVariants}
+              itemVariants={itemVariants}
+            />
+          )}
+
+          {/* 7. UI & FRONTEND (SHUKRA) */}
+          {activeWorldId === 'shukra' && (
+            <ShukraDesignContent
+              containerVariants={containerVariants}
+              itemVariants={itemVariants}
+            />
+          )}
+
+          {/* 8. NOTES & MINDSET (KETU) */}
+          {activeWorldId === 'ketu' && (
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="space-y-4"
+            >
+              <motion.div
+                variants={itemVariants}
+                className="glass-card p-6 border border-teal-500/30 space-y-4"
+              >
+                <h4 className="text-lg font-display font-semibold text-white">
+                  A few things I keep coming back to
+                </h4>
+                <ul className="space-y-3 text-sm text-slate-300 leading-relaxed">
+                  <li className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0" />
+                    <span>
+                      <strong className="text-white font-medium">Read the trace before guessing.</strong>{' '}
+                      Adding OpenTelemetry logs and spans saved far more hours than debating theories in chat.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0" />
+                    <span>
+                      <strong className="text-white font-medium">Make the common change self-service.</strong>{' '}
+                      Shipping the Auth Config Portal turned repeated backend tickets into quick UI updates for 10 teams.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0" />
+                    <span>
+                      <strong className="text-white font-medium">Do not trust a prompt to enforce security.</strong>{' '}
+                      Read-only SQL checks belong in code and DB permissions, never just inside a system prompt.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 shrink-0" />
+                    <span>
+                      <strong className="text-white font-medium">Consistency beats heroics.</strong>{' '}
+                      1,200+ DSA problems did not come from one week of cramming; just steady daily practice.
+                    </span>
+                  </li>
+                </ul>
+              </motion.div>
+            </motion.div>
+          )}
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
