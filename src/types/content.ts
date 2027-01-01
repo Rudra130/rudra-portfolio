@@ -47,6 +47,14 @@ export interface CertificationRecord {
   skills?: string[];
 }
 
+export interface HonorRecord {
+  title: string;
+  issuer: string;
+  date: string;
+  organization: string;
+  description: string;
+}
+
 export interface ProfileRecord {
   name: string;
   nameHindi: string;
@@ -63,6 +71,7 @@ export interface ProfileRecord {
   experience: WorkExperienceRecord;
   skills: SkillCategoryRecord[];
   certifications: CertificationRecord[];
+  honors?: HonorRecord[];
   metrics: {
     experienceMonths: string;
     leetcodeCount: string;

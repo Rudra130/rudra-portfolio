@@ -59,3 +59,10 @@
   .build-info{top:13px;font-size:11px}.build-info>span{display:none}
   .build-info button{height:35px}.blanks b:nth-child(n+2){display:none}
 }
+html[data-theme='light'] .dot-field{background-image:radial-gradient(circle,rgba(15,23,42,.22) 1px,transparent 1px);opacity:.4}
+html[data-theme='light'] .message{color:#0f172a;border-color:rgba(15,23,42,.14);background:rgba(255,255,255,.95)}
+html[data-theme='light'] .skeleton b,
+html[data-theme='light'] .blanks b{background:rgba(15,23,42,.08)}
+html[data-theme='light'] .build-info>span{color:#334155}
+html[data-theme='light'] .build-info button{background:#ffffff;border-color:rgba(15,23,42,.16);color:#0f172a}
+html[data-theme='light'] .build-info button:hover{background:#f1f5f9}

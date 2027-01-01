@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useLayoutEffect, useRef } from 'react'
+import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import { MotionConfig } from 'motion/react'
 import { AgentOverlay } from '../agents/AgentOverlay'
@@ -9,6 +9,7 @@ import { sectionDirector } from '@/lib/agents/sections'
 import { defaults, update, usePortfolio } from '@/store/portfolio'
 import type { PortfolioAction } from '@/lib/ai/actions'
 import { profileData } from '@/data/profile'
+import { getRevealOrigin, runCircularThemeTransition } from '@/utils/themeTransition'
 import CommandBar from '../ai/CommandBar'
 import { Hero, Navbar } from './Hero'
 import { Projects, type ProjectMode } from './Projects'
@@ -17,18 +18,35 @@ import { Contact, Experience, Research, Skills } from './Sections'
 
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const toggleChat=(open:boolean)=>update({open})
+const readTheme=():'dark'|'light'=>document.documentElement.dataset.theme==='light'?'light':'dark'
+const subscribeTheme=(onChange:()=>void)=>{
+  const observer=new MutationObserver(onChange)
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+  return ()=>observer.disconnect()
+}
 
 export function Portfolio() {
   const root=useRef<HTMLDivElement>(null)
   const intro=useRef<ReturnType<typeof createBuild>|null>(null)
   const sections=useRef<ReturnType<typeof sectionDirector>|null>(null)
   const {recruiter,expanded,mode,open,paused}=usePortfolio()
+  const theme=useSyncExternalStore(subscribeTheme,readTheme,()=>'dark' as const)
+
+  const toggleTheme = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+    const origin = getRevealOrigin(event)
+    runCircularThemeTransition(origin, () => {
+      const next = readTheme() === 'dark' ? 'light' : 'dark'
+      document.documentElement.dataset.theme = next
+      try {
+        localStorage.setItem('rudra:theme', next)
+      } catch {}
+    })
+  }, [])
 
   const finish=useCallback(()=> {
     intro.current?.cancel()
     intro.current=null
     update({paused:false})
-    try {localStorage.setItem('rudra:built','1')} catch {}
     sections.current?.watch(innerWidth>760 && document.querySelector('#projects')!.getBoundingClientRect().top<innerHeight-90)
   },[])
   const start=useCallback((replay:boolean)=> {
@@ -120,7 +138,7 @@ export function Portfolio() {
   return <MotionConfig reducedMotion="user">
     <div id="home" className={'os'+(recruiter?' resume-mode':'')} ref={root}>
       <div className="dot-field" aria-hidden/>
-      <Navbar {...{ask,navigate,replay,recruiter}} toggleRecruiter={()=>changeRecruiter(!recruiter)}/>
+      <Navbar {...{ask,navigate,replay,recruiter,theme,toggleTheme}} toggleRecruiter={()=>changeRecruiter(!recruiter)}/>
       <main>
         <Hero {...{ask,navigate}}/>
         {recruiter&&<Recruiter exit={()=>changeRecruiter(false)}/>}
@@ -130,10 +148,6 @@ export function Portfolio() {
         <Research/>
         <Contact/>
       </main>
-      <footer className="wrap legacy-links">
-        <a href="/2d">Text view</a><a href="/portfolio">Classic 3D</a>
-        <button onClick={()=>changeRecruiter(!recruiter)}>{recruiter?'Exit recruiter mode':'Recruiter mode'}</button>
-      </footer>
       <CommandBar open={open} onOpenChange={toggleChat} onAction={action}/>
       <AgentOverlay paused={paused} skip={skip} pause={()=>{
         intro.current?.pause(!paused)

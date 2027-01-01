@@ -1,5 +1,5 @@
 import { useId, type CSSProperties } from 'react'
-import { Atom, Binary, Boxes, Braces, Orbit, ScanFace, Workflow } from 'lucide-react'
+import { Atom, Binary, Boxes, Braces, BriefcaseBusiness, Orbit, ScanFace, Workflow } from 'lucide-react'
 
 const colors = ['#54a1ff','#ff975c','#ac86ff','#61debc','#739aff']
 const series = (n:number)=>Array.from({length:n},(_,i)=>i)
@@ -46,7 +46,7 @@ function Database() {
 export function ProjectArt({id}:{id:string}) {
   const uid=useId()
   const index=['log-investigation','barternow','nl-2-db','vitpose','rudraos'].indexOf(id)
-  const Icon = id==='vitpose'?ScanFace:id==='rudraos'?Orbit:[Atom, Binary, Boxes, Braces, Workflow][id.length%5]
+  const Icon = id==='vitpose'?ScanFace:id==='rudraos'?Orbit:id==='jobsforgeeks'?BriefcaseBusiness:[Atom, Binary, Boxes, Braces, Workflow][id.length%5]
   return <span aria-hidden className="art" style={{'--tint':colors[index]??colors[id.length%5]} as CSSProperties}>
     <svg viewBox="0 0 360 116" width="100%" height="100%">
       <defs><pattern id={uid} width="12" height="12" patternUnits="userSpaceOnUse">

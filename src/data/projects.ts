@@ -163,6 +163,22 @@ export const projectsData: ProjectRecord[] = [
     iconType: 'brain',
   },
   {
+    id: 'jobsforgeeks',
+    title: 'JobsForGeeks',
+    tagline: 'Tech, software, and AI job discovery across India and remote roles.',
+    category: 'Full-Stack',
+    technologies: ['React', 'Vercel', 'Full-Stack'],
+    description:
+      'Online job discovery and application tracking platform connecting job seekers across India and remote roles with official software, AI, and engineering job openings. Free accounts preview up to 5 latest matching roles, with Pro plans starting at ₹149/month.',
+    keyFeatures: [
+      'Personalized tech and AI job discovery filtered by stack and experience level.',
+      'Application tracking linked directly to official company job postings.',
+      'Free tier previewing up to 5 latest matching roles, with Pro subscriptions starting at ₹149/month.',
+    ],
+    liveUrl: 'https://www.jobsforgeeks.in/',
+    iconType: 'code',
+  },
+  {
     id: 'vitpose',
     title: 'ViTPose vs ResNet',
     category: 'AI / ML',
@@ -185,7 +201,7 @@ export const projectsData: ProjectRecord[] = [
   },
 ];
 
-export const featured = ['log-investigation', 'barternow', 'nl-2-db', 'vitpose', 'rudraos'];
+export const featured = ['log-investigation', 'barternow', 'nl-2-db', 'jobsforgeeks', 'vitpose', 'rudraos'];
 export const projectNames: Record<string, string> = {
   'log-investigation': 'AI Log Investigation System',
   'barternow': 'BarterNow',

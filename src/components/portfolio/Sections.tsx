@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, BriefcaseBusiness, ChevronDown, Download, Mail } from 'lucide-react';
+import { ArrowUpRight, Award, BriefcaseBusiness, ChevronDown, Download, Mail } from 'lucide-react';
 import { profileData } from '@/data/profile';
 import './sections.css';
 
@@ -13,7 +13,7 @@ interface ExperienceProps {
 }
 
 export function Experience({ expanded, onToggle }: ExperienceProps) {
-  const { experience: job, education, certifications } = profileData;
+  const { experience: job, education, certifications, honors } = profileData;
 
   return (
     <section id="experience" className="wrap content-section career" aria-labelledby="career-title">
@@ -44,7 +44,7 @@ export function Experience({ expanded, onToggle }: ExperienceProps) {
             <p>{education.college} · CGPA {education.cgpa}</p>
           </article>
         </div>
-        <aside data-assemble className="career-certs" aria-label="Certifications">
+        <aside data-assemble className="career-certs" aria-label="Certifications and honors">
           <p className="eyebrow">Certifications</p>
           <ul>
             {certifications.map((cert) => (
@@ -60,6 +60,24 @@ export function Experience({ expanded, onToggle }: ExperienceProps) {
               </li>
             ))}
           </ul>
+
+          {honors && honors.length > 0 && (
+            <div className="career-honors">
+              <p className="eyebrow">Honors &amp; awards</p>
+              <ul>
+                {honors.map((honor) => (
+                  <li key={honor.title}>
+                    <h3>
+                      <Award size={15} aria-hidden /> {honor.title}
+                    </h3>
+                    <p>{honor.issuer} · {honor.date}</p>
+                    <p className="career-honor-org">Associated with {honor.organization}</p>
+                    <p className="career-honor-desc">{honor.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
       </div>
     </section>

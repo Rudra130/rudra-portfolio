@@ -149,3 +149,29 @@
   .header span { font-size: 10px; }
   .header strong { font-size: 13px; }
 }
+
+:global(html[data-theme='light']) .dock { color: #0f172a; }
+:global(html[data-theme='light']) .bar,
+:global(html[data-theme='light']) .panel,
+:global(html[data-theme='light']) .preview {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, .14);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, .12), 0 0 0 3px rgba(37, 99, 235, .07);
+}
+:global(html[data-theme='light']) .bar input::placeholder { color: #64748b; }
+:global(html[data-theme='light']) .bar kbd { color: #475569; border-color: rgba(15, 23, 42, .14); background: #f8fafc; }
+:global(html[data-theme='light']) .spark { color: #2563eb; fill: rgba(37, 99, 235, .16); }
+:global(html[data-theme='light']) .header,
+:global(html[data-theme='light']) .exchange { border-color: rgba(15, 23, 42, .10); }
+:global(html[data-theme='light']) .header span,
+:global(html[data-theme='light']) .preview small,
+:global(html[data-theme='light']) .exchange small { color: #2563eb; }
+:global(html[data-theme='light']) .header button,
+:global(html[data-theme='light']) .preview button:last-child { color: #64748b; }
+:global(html[data-theme='light']) .header button:hover,
+:global(html[data-theme='light']) .preview button:hover { color: #0f172a; }
+:global(html[data-theme='light']) .prompts button { color: #1e293b; }
+:global(html[data-theme='light']) .prompts button:hover,
+:global(html[data-theme='light']) .prompts button:focus-visible { background: #f1f5f9; color: #0f172a; }
+:global(html[data-theme='light']) .exchange p { color: #475569; }
+:global(html[data-theme='light']) .preview { color: #1e293b; }

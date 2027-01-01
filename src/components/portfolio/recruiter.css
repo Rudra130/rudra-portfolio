@@ -19,3 +19,8 @@
 .matches p{font-size:14px;margin-bottom:8px}
 .matches b{color:#eff5ff;font-weight:500}
 @media(max-width:760px){.resume-columns{grid-template-columns:1fr;gap:30px}}
+html[data-theme='light'] .recruiter h2{color:#2563eb}
+html[data-theme='light'] .recruiter p{color:#475569}
+html[data-theme='light'] .recruiter a:last-child{color:#2563eb}
+html[data-theme='light'] .recruiter textarea{background:#ffffff;border-color:rgba(15,23,42,.18);color:#0f172a}
+html[data-theme='light'] .matches b{color:#0f172a}

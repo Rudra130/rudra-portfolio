@@ -34,6 +34,11 @@ function Details({project:p,close}:{project:ProjectRecord,close:()=>void}) {
       <p>{p.description}</p>
       <ul>{p.keyFeatures.map(item=><li key={item}>{item}</li>)}</ul>
       <div className="stack">{p.technologies.map(t=><span key={t}>{t}</span>)}</div>
+      {p.liveUrl && (
+        <a href={p.liveUrl} target="_blank" rel="noreferrer" className="btn">
+          {p.liveUrl.includes('github.com') ? 'Frontend repo' : 'Visit live site'} <ArrowUpRight size={15}/>
+        </a>
+      )}
       {p.githubUrl && p.githubUrl!==profileData.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer" className="btn">Source on GitHub <ArrowUpRight size={15}/></a>}
       {p.id==='vitpose' && <a className="btn" href="#research" onClick={close}>Read research <ArrowRight size={15}/></a>}
     </motion.article>

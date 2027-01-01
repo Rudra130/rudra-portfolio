@@ -122,6 +122,16 @@ export const profileData: ProfileRecord = {
       skills: ['LLMs', 'Fine-Tuning', 'OCI Gen AI', 'Vector DBs', 'RAG'],
     },
   ],
+  honors: [
+    {
+      title: 'National scholarship holder',
+      issuer: 'Ministry of Education, Government of India',
+      date: 'Mar 2018',
+      organization: 'SV Public School - India',
+      description:
+        'Awarded by the Ministry of Education for academic excellence, this prestigious scholarship recognizes merit and supports continued education for high-performing students.',
+    },
+  ],
   metrics: {
     experienceMonths: '1 Year',
     leetcodeCount: '600+',
