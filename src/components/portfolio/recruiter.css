@@ -1,0 +1,21 @@
+.resume-mode main{display:flex;flex-direction:column}
+.resume-mode .hero{display:none}
+.resume-mode .wrap:not(.nav-inner){max-width:1040px}
+.resume-mode #projects{order:3}.resume-mode #skills{order:4}.resume-mode #research{order:5}.resume-mode #contact{order:6}
+.resume-mode .content-section{padding-block:38px}
+.resume-mode .work-card{padding-top:20px}
+.resume-mode .work-card .art{display:none}
+.recruiter{padding-block:32px 45px}
+.resume-top,.resume-top button{display:flex;align-items:center;gap:7px;font-size:14px}
+.resume-top{justify-content:space-between;margin-bottom:28px}
+.resume-columns{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.recruiter h1{font-size:42px;letter-spacing:-.05em;font-weight:600}
+.recruiter h2{font-size:24px;color:#74afff}
+.recruiter p{color:#afbbcd;line-height:1.65;margin:10px 0 18px;font-size:15px}
+.recruiter a:last-child{display:block;margin-top:15px;color:#83baff;font-size:14px}
+.recruiter label{font-size:21px;letter-spacing:-.03em;font-weight:550}
+.recruiter textarea{width:100%;border:1px solid #ffffff24;background:#0d111c;padding:14px;border-radius:10px;min-height:138px;font-size:16px}
+.matches{margin-top:15px}
+.matches p{font-size:14px;margin-bottom:8px}
+.matches b{color:#eff5ff;font-weight:500}
+@media(max-width:760px){.resume-columns{grid-template-columns:1fr;gap:30px}}

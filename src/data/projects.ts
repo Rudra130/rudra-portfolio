@@ -162,4 +162,32 @@ export const projectsData: ProjectRecord[] = [
     githubUrl: 'https://github.com/Rudra130/ObjectDetectionYolo',
     iconType: 'brain',
   },
+  {
+    id: 'vitpose',
+    title: 'ViTPose vs ResNet',
+    category: 'AI / ML',
+    iconType: 'brain',
+    tagline: 'A closer look at two ways to estimate human pose.',
+    technologies: ['Computer Vision', 'ViTPose', 'ResNet'],
+    description: 'A research review comparing transformer and convolutional backbones for predicting human keypoints. See the research section for the published comparison and its dataset.',
+    keyFeatures: ['Transformer patch representations and convolutional features.', 'Keypoint estimation on MS COCO in the original ViTPose paper.'],
+  },
+  {
+    id: 'rudraos',
+    title: 'RudraOS',
+    category: 'Full-Stack',
+    iconType: 'code',
+    tagline: 'An interactive portfolio built in front of you by six animated cursors.',
+    technologies: ['Next.js', 'TypeScript', 'GSAP', 'Three.js', 'Vercel AI SDK'],
+    description: 'A GSAP timeline coordinates six simulated collaborators as they assemble a live Next.js page. A separate assistant can filter projects and open a recruiter view.',
+    keyFeatures: ['Interactive solar navigation built with React Three Fiber.', 'Local commands work without a model or API key.'],
+    githubUrl: 'https://github.com/Rudra130/rudra-portfolio',
+  },
 ];
+
+export const featured = ['log-investigation', 'barternow', 'nl-2-db', 'vitpose', 'rudraos'];
+export const projectNames: Record<string, string> = {
+  'log-investigation': 'AI Log Investigation System',
+  'barternow': 'BarterNow',
+  'nl-2-db': 'NL-2-DB',
+};

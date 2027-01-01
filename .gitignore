@@ -25,3 +25,8 @@ dist-ssr
 
 # Test outputs
 tests/screenshots/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example

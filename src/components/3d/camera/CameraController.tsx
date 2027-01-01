@@ -9,7 +9,7 @@ import { celestialPositions } from '../celestial/PlanetarySystem';
 
 export const CameraController: React.FC = () => {
   const { camera } = useThree();
-  const controlsRef = useRef<any>(null);
+  const controlsRef = useRef<React.ComponentRef<typeof OrbitControls>>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
 
   const approachStartTime = useRef<number>(0);

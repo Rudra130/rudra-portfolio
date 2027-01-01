@@ -1,5 +1,12 @@
 import { ProfileRecord } from '../types/content';
 
+export const identity = {
+  brand: 'RudraOS',
+  site: 'rudratiwari.me',
+  role: 'Backend & AI Engineer',
+  introduction: 'I build backend systems, authentication services, and AI tools that help engineers investigate production issues.',
+};
+
 export const profileData: ProfileRecord = {
   name: 'Rudra Tiwari',
   nameHindi: 'रुद्र तिवारी',

@@ -48,9 +48,9 @@ export const Starfield: React.FC = () => {
     return [pos, col, twk];
   }, [count]);
 
-  const onBeforeCompile = (shader: any) => {
+  const onBeforeCompile: THREE.Material['onBeforeCompile'] = (shader) => {
     shader.uniforms.uTime = { value: 0 };
-    shaderRef.current = shader;
+    shaderRef.current = { uniforms: { uTime: shader.uniforms.uTime } };
     shader.vertexShader = shader.vertexShader.replace(
       '#include <common>',
       `#include <common>

@@ -45,7 +45,7 @@ describe('Solar System — Orbital Spacing and Keplerian Geometry', () => {
 
     // Perihelion (theta = 0): x = a - c = 10 - 2 = 8.0 = a*(1 - e)
     const periPos = calculateOrbitalPosition(a, 0, 0, e);
-    expect(periPos[0]).toBeCloseTo(8.0);
+    expect(periPos[0]).toBeCloseTo(a - c);
     expect(periPos[1]).toBeCloseTo(0);
     expect(periPos[2]).toBeCloseTo(0);
 

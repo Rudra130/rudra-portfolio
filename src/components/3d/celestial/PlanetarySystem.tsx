@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useMemo } from 'react';
-import { useFrame, useLoader } from '@react-three/fiber';
+import { useFrame, useLoader, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { worldsData } from '../../../data/worlds';
 import { useUniverseStore } from '../../../store/useUniverseStore';
@@ -151,12 +151,12 @@ const IndividualPlanet: React.FC<PlanetProps> = ({
   const hasAtmosphere = ['shukra', 'guru'].includes(world.id);
 
   // Ultra-reliable single-click handler that ignores minor sub-pixel drag but guarantees instant response
-  const handlePointerDown = (e: any) => {
+  const handlePointerDown = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
     downPosRef.current = { x: e.clientX, y: e.clientY };
   };
 
-  const handlePointerUp = (e: any) => {
+  const handlePointerUp = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
     if (downPosRef.current) {
       const dx = e.clientX - downPosRef.current.x;

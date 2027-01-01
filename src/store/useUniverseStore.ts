@@ -52,6 +52,12 @@ export const useUniverseStore = create<UniverseState>((set) => ({
   },
 
   returnToLanding: () => {
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      // The classic SPA owns history within this route. Returning home must unmount it.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign('/');
+      return;
+    }
     set({
       hasEnteredUniverse: false,
       isFallback2D: false,
