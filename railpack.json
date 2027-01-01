@@ -1,0 +1,8 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "provider": "node",
+  "exclude": ["node_modules", ".next", "dist", "tests/screenshots"],
+  "deploy": {
+    "startCommand": "./node_modules/.bin/next start -H 0.0.0.0 -p ${PORT:-3000}"
+  }
+}
